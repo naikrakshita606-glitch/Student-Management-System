@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Students | Student Management System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">Student Management System</p>
+        <h1>Students</h1>
+      </div>
+      <a class="button" href="{{ url_for('add_student') }}">Add student</a>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="messages" role="status" aria-live="polite">
+          {% for category, message in messages %}
+            <p class="message message-{{ category }}">{{ message }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <section class="card" aria-labelledby="student-list-heading">
+      <div class="section-heading">
+        <div>
+          <h2 id="student-list-heading">All students</h2>
+          <p class="muted">{{ students|length }} record{% if students|length != 1 %}s{% endif %}</p>
+        </div>
+      </div>
+      {% if students %}
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Name</th>
+                <th scope="col">Email</th>
+                <th scope="col">Course</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for student in students %}
+                <tr>
+                  <td>{{ student[0] }}</td>
+                  <td class="student-name">{{ student[1] }}</td>
+                  <td>{{ student[2] }}</td>
+                  <td>{{ student[3] }}</td>
+                  <td>
+                    <div class="actions">
+                      <a class="text-link" href="{{ url_for('edit_student', student_id=student[0]) }}">Edit</a>
+                      <form method="post" action="{{ url_for('delete_student', student_id=student[0]) }}">
+                        <button class="text-button danger" type="submit">Delete</button>
+                      </form>
+                    </div>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="empty-state">
+          <h3>No students yet</h3>
+          <p class="muted">Add a student to start building your records.</p>
+          <a class="button button-secondary" href="{{ url_for('add_student') }}">Add your first student</a>
+        </div>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

@@ -1,17 +1,36 @@
 # Student Management System
 
-A beginner-friendly, menu-driven Python application for storing student
-records in an SQLite database. It uses only Python's standard library, so
-there are no packages to install.
+A beginner-friendly student management system with a command-line interface
+and a Flask web interface. Both use the same local SQLite database.
 
 ## Project files
 
 - `main.py` contains the menu, user input, and messages.
+- `app.py` provides the Flask web application.
 - `database.py` contains the functions that create and work with the database.
+- `templates/` contains the web pages.
+- `static/style.css` contains the web interface styles.
 - `students.db` is created automatically beside `database.py` the first time
   the program runs. It is not included in Git.
 
-## Run in VS Code
+## Run the web application
+
+1. Install Flask:
+
+   ```text
+   python -m pip install Flask
+   ```
+2. Start the server:
+
+   ```text
+   python app.py
+   ```
+3. Open the local address printed in the terminal (usually
+   `http://127.0.0.1:5000`).
+
+The web interface lets you add, view, edit, and delete student records.
+
+## Run the command-line application
 
 1. Open the `Student-Management-System` folder in VS Code.
 2. Select an installed Python interpreter using **Python: Select Interpreter**
@@ -47,11 +66,11 @@ duplicate IDs, are reported in the terminal.
 
 ## How the code is organized
 
-`main.py` handles the application flow: it prints the menu, reads and checks
-input, calls database functions, and displays results. `database.py` handles
-SQLite connections and SQL queries. Keeping these responsibilities separate
-makes the code easier to understand and change.
+`main.py` handles the command-line application flow, and `app.py` handles web
+routes and form input. Both call the shared functions in `database.py`, which
+handles SQLite connections and SQL queries.
 
 The database functions use SQL placeholders for user-provided values. SQLite
 stores the data locally in `students.db`, so records remain available after
-the program closes.
+the program closes. Set `FLASK_SECRET_KEY` to a private value when deploying
+the web application; the built-in key is intended only for local development.

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edit student | Student Management System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container form-container">
+    <a class="back-link" href="{{ url_for('index') }}">&#8592; Back to students</a>
+    <section class="card form-card">
+      <p class="eyebrow">Student Management System</p>
+      <h1>Edit student</h1>
+      <p class="muted">Update the details for student #{{ student[0] }}.</p>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="messages" role="alert">
+            {% for category, message in messages %}
+              <p class="message message-{{ category }}">{{ message }}</p>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      <form class="student-form" method="post">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" maxlength="120" required
+               value="{{ request.form.get('name', student[1]) }}">
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" maxlength="254" required
+               value="{{ request.form.get('email', student[2]) }}">
+
+        <label for="course">Course</label>
+        <input id="course" name="course" type="text" maxlength="120" required
+               value="{{ request.form.get('course', student[3]) }}">
+
+        <div class="form-actions">
+          <a class="button button-secondary" href="{{ url_for('index') }}">Cancel</a>
+          <button class="button" type="submit">Save changes</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
